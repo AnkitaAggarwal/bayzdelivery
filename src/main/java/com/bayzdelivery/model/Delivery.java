@@ -33,11 +33,14 @@ public class Delivery implements Serializable{
   @Column(name = "distance")
   Long distance;
 
+  @Column(name = "order_id")
+  String orderId;
+
   @Column(name = "price")
   Long price;
 
-  @Column(name = "comission")
-  Long comission;
+  @Column(name = "commission")
+  Double commission;
 
   @ManyToOne
   @JoinColumn(name = "delivery_man_id", referencedColumnName = "id")
@@ -79,6 +82,14 @@ public class Delivery implements Serializable{
     this.distance = distance;
   }
 
+  public String getOrderId() {
+    return orderId;
+  }
+
+  public void setOrderId(String orderId) {
+    this.orderId = orderId;
+  }
+
   public Long getPrice() {
     return price;
   }
@@ -87,12 +98,12 @@ public class Delivery implements Serializable{
     this.price = price;
   }
 
-  public Long getComission() {
-    return comission;
+  public Double getCommission() {
+    return commission;
   }
 
-  public void setComission(Long comission) {
-    this.comission = comission;
+  public void setCommission(Double commission) {
+    this.commission = commission;
   }
 
   public Person getDeliveryMan() {

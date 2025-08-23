@@ -3,6 +3,8 @@ package com.bayzdelivery.model;
 import java.io.Serializable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -32,6 +34,10 @@ public class Person implements Serializable{
 
   @Column(name = "registration_number")
   String registrationNumber;
+
+  @Enumerated(EnumType.STRING)
+  @Column(name = "person_type")
+  PersonType personType;
 
   public Long getId() {
     return id;
@@ -63,6 +69,14 @@ public class Person implements Serializable{
 
   public void setRegistrationNumber(String registrationNumber) {
     this.registrationNumber = registrationNumber;
+  }
+
+  public PersonType getPersonType() {
+    return personType;
+  }
+
+  public void setPersonType(PersonType personType) {
+    this.personType = personType;
   }
 
   @Override
