@@ -1,9 +1,7 @@
-version: "3.8"
-
 services:
   postgres:
     container_name: bayzdelivery_db
-    image: postgres
+    image: postgres:15
     restart: unless-stopped
     volumes:
       - postgres:/data/postgres
@@ -15,10 +13,33 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-bayzdelivery}
       PGDATA: /data/postgres/bayztracker
     networks:
-      - postgres
+      - bayzdelivery-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U db_user -d bayzdelivery"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    container_name: bayzdelivery_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bayzdelivery
+      SPRING_DATASOURCE_USERNAME: db_user
+      SPRING_DATASOURCE_PASSWORD: 123qwe
+    networks:
+      - bayzdelivery-network
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 networks:
-  postgres:
+  bayzdelivery-network:
     driver: bridge
 
 volumes:

@@ -20,12 +20,12 @@ public class DeliveryController {
   @Autowired
   DeliveryService deliveryService;
 
-  @PostMapping(path ="/api/delivery")
+  @PostMapping(path ="/delivery")
   public ResponseEntity<Delivery> createNewDelivery(@RequestBody Delivery delivery) {
     return ResponseEntity.ok(deliveryService.save(delivery));
   }
 
-  @GetMapping(path = "/api/delivery/{delivery-id}")
+  @GetMapping(path = "/delivery/{delivery-id}")
   public ResponseEntity<Delivery> getDeliveryById(@PathVariable(name="delivery-id",required=true)Long deliveryId){
     Delivery delivery = deliveryService.findById(deliveryId);
     if (delivery !=null)
@@ -33,7 +33,7 @@ public class DeliveryController {
     return ResponseEntity.notFound().build();
   }
   
-  @GetMapping(path = "/api/delivery/top-delivery-men")
+  @GetMapping(path = "/delivery/top-delivery-men")
   public ResponseEntity<Map<String, Object>> getTopDeliveryMenByCommission(
       @RequestParam("startTime") String startTimeStr,
       @RequestParam("endTime") String endTimeStr) {
